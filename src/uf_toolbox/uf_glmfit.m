@@ -171,7 +171,6 @@ elseif strcmp(cfg.method,'par-lsmr')
         pool = parpool(cpus);
     end
     fprintf('done\n')
-    addpath('../lib/lsmr/')
     beta = nan(size(X,2),EEG.nbchan);
     Xdc = X;
     data = double(data');

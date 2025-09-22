@@ -656,13 +656,13 @@ for curridx = 1:length(currnames)
     currnameext= strsplit(currnames{curridx},':');
     
         % check if any of the extended fieldnames are members of setA
-    samenameext = ismember(currnameext,[setA{:}]);
+    %samenameext = ismember(currnameext,[setA{:}]);
     
     
     
     
     % rename those
-    if length(currnameext) == 1 && samenameext
+    if length(currnameext) == 1 %&& samenameext
         %maineffect/intercept
        newname = sprintf('%i_%s',k,currnameext{1});
         % which columns belong to this predictor    
@@ -681,11 +681,12 @@ for curridx = 1:length(currnames)
             colnames{ix(j)} = strrep(colnames{ix(j)},currnameext{1},newname);
         end
         
-    elseif any(samenameext)
+    elseif 1+1 == 2
+        %if any(samenameext)
         % interaction
         newname = [];
         for intidx = 1:length(currnameext)
-            if samenameext(intidx)
+            %if samenameext(intidx)
                newname{intidx} = sprintf('%i_%s',k,currnameext{intidx});
                 % colnames
 %                 if ismember(j,EEG2.
@@ -700,9 +701,9 @@ for curridx = 1:length(currnames)
                       colnames{j} = strrep(colnames{j},currnameext{intidx},newname{intidx});
                   end
                   
-            else
-                newname{intidx} = currnameext{intidx};
-            end
+           % else
+           %     newname{intidx} = currnameext{intidx};
+           % end
 
         end
        newname = strjoin(newname,':');
